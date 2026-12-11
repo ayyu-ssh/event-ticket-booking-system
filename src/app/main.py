@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 import app.models  # noqa: F401
-from app.api.routes import auth
+from app.api.routes import auth, events
 from app.core.config import get_settings
 from app.core.exceptions import AppError
 from app.db.session import create_session_factory, get_db
@@ -61,6 +61,7 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
     application.include_router(auth.router)
+    application.include_router(events.router)
 
     @application.get("/api/health", tags=["Health"])
     def health_check() -> dict[str, str]:

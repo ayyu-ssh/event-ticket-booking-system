@@ -1,24 +1,38 @@
 """Pydantic schemas for authentication endpoints."""
 
 from datetime import datetime
+import re
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 from app.models.user import UserRole
+
+_EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def _validate_email(value: str) -> str:
+    cleaned = value.strip().lower()
+    if not _EMAIL_PATTERN.match(cleaned):
+        raise ValueError("Invalid email address format.")
+    return cleaned
+
+
+ValidEmail = Annotated[str, AfterValidator(_validate_email)]
 
 
 class RegisterRequest(BaseModel):
     """Payload for registering a new user account."""
 
     name: str = Field(min_length=1, max_length=120)
-    email: EmailStr
+    email: ValidEmail
     password: str = Field(min_length=8, max_length=128)
 
 
 class LoginRequest(BaseModel):
     """Payload for user login."""
 
-    email: EmailStr
+    email: ValidEmail
     password: str = Field(min_length=1, max_length=128)
 
 
@@ -29,7 +43,7 @@ class UserResponse(BaseModel):
 
     id: int
     name: str
-    email: EmailStr
+    email: str
     role: UserRole
     created_at: datetime
 
