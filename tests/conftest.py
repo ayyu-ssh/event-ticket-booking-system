@@ -9,6 +9,7 @@ from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session, sessionmaker
 
+import app.models  # noqa: F401  # Register all ORM models with Base.metadata
 from app.core.config import get_settings
 from app.db.base import Base
 from app.db.session import get_db
