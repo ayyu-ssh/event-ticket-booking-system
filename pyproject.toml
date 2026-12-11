@@ -1,5 +1,5 @@
 [project]
-name = "incubyte-assignment"
+name = "event-ticket-booking-system"
 version = "0.1.0"
 description = "Event Ticket Booking System - Full-stack FastAPI + React TDD Kata"
 readme = "README.md"
