@@ -1,22 +1,33 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: event_booking_postgres
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ${POSTGRES_DB:-event_booking}
+
+  backend:
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+
+    container_name: event_booking_backend
+
     ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+      - "8000:8000"
 
-volumes:
-  postgres_data:
+    env_file:
+      - .env
 
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./src/ui
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+
+    container_name: event_booking_frontend
+
+    ports:
+      - "5173:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
