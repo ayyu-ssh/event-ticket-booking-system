@@ -328,7 +328,7 @@ wheels = [
 [[package]]
 name = "event-ticket-booking-system"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
