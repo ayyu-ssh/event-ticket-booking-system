@@ -342,8 +342,7 @@ git log --oneline --reverse
 - **Tests first.** The red/green sequence meant AI-generated code had to satisfy tests that described the required behaviour before the implementation existed.
 - **Real database.** Tests run against PostgreSQL, so constraints, enums and row locking are exercised for real rather than mocked.
 - **Manual testing.** I used the running application end to end (see the screenshots above: duplicate event code, ticket-limit validation, booking, cancellation and the admin console).
-- **Transparency.** AI-assisted commits carry a `Co-authored-by: Antigravity (Gemini)` trailer, and the exported AI conversation history is stored unedited in the [`prompts/`](prompts/) folder at the repository root.
-
+- **Transparency.** AI-assisted commits carry a `Co-authored-by: Antigravity (Gemini)` trailer.
 ### Reflection
 
 Using an AI assistant inside a red-green loop sped up the repetitive parts of the project — boilerplate, schemas, fixtures and component scaffolding — and left more time for the parts that carry real risk: concurrency control on seat inventory, price snapshotting, authorization boundaries and the past-event guards. Writing tests first is what made that safe. The AI could propose an implementation quickly, and the tests said immediately whether it met the requirement, which caught subtle assumptions early (the `.local` email case and the startup database override are two examples).
