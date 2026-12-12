@@ -2,8 +2,8 @@ services:
 
   backend:
     build:
-      context: ./src
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/Dockerfile
 
     container_name: event_booking_backend
 
