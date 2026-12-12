@@ -16,7 +16,7 @@ RUN uv sync --frozen --no-dev
 COPY . .
 
 # Expose FastAPI port
-EXPOSE 8000
+EXPOSE 10000
 
 # Start FastAPI
-CMD ["uv", "run", "--no-sync", "uvicorn", "app.main:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uv run --no-sync uvicorn app.main:app --app-dir src --host 0.0.0.0 --port ${PORT:-10000}"]
